@@ -1,0 +1,96 @@
+﻿@model UMS.Application.DTOs.StudentDto
+@{
+    ViewData["Title"] = "ویرایش دانشجو";
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <form asp-action="Edit" method="post" class="card border-0 shadow-sm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+                <i class="bi bi-pencil-square fs-5"></i>
+                <h5 class="mb-0">ویرایش دانشجو</h5>
+            </div>
+
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"
+                     style="display:@(ViewData.ModelState?.ErrorCount > 0 ? "block" : "none")"></div>
+
+                <div class="row g-3">
+                    <!-- نام -->
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label">نام</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input asp-for="FirstName" class="form-control" />
+                        </div>
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- نام خانوادگی -->
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label">نام خانوادگی</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                            <input asp-for="LastName" class="form-control" />
+                        </div>
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- شماره دانشجویی -->
+                    <div class="col-md-6">
+                        <label asp-for="StudentNumber" class="form-label">شماره دانشجویی</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                            <input asp-for="StudentNumber" class="form-control" />
+                        </div>
+                        <span asp-validation-for="StudentNumber" class="text-danger small"></span>
+                    </div>
+
+                    <!-- رشته -->
+                    <div class="col-md-6">
+                        <label asp-for="Major" class="form-label">رشته تحصیلی</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-mortarboard"></i></span>
+                            <input asp-for="Major" class="form-control" />
+                        </div>
+                        <span asp-validation-for="Major" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-light">
+                    <i class="bi bi-x-circle"></i> بازگشت
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check2-circle"></i> ذخیره تغییرات
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        .input-group-text {
+            min-width: 42px;
+            justify-content: center;
+        }
+    </style>
+}

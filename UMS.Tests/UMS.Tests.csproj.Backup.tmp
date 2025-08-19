@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UMS.Application\UMS.Application.csproj" />
+    <ProjectReference Include="..\UMS.Domain\UMS.Domain.csproj" />
+    <ProjectReference Include="..\UMS.Infrastructure\UMS.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

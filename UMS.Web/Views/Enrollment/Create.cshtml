@@ -1,0 +1,88 @@
+﻿@model UMS.Application.DTOs.EnrollmentDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "ثبت‌نام در درس";
+    var courses = (ViewBag.Courses as IEnumerable<SelectListItem>) ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <form asp-action="Create" method="post" class="card border-0 shadow-sm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="StudentId" />
+
+            <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+                <i class="bi bi-journal-plus fs-5"></i>
+                <h5 class="mb-0">ثبت‌نام دانشجو در درس</h5>
+            </div>
+
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger py-2"
+                     role="alert"
+                     style="display:@(ViewData.ModelState?.ErrorCount > 0 ? "block" : "none")"></div>
+
+                @if (courses.Any())
+                {
+                    <div class="mb-3">
+                        <label asp-for="CourseId" class="form-label">درس</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-book"></i></span>
+                            <select asp-for="CourseId" class="form-select" asp-items="courses">
+                                <option value="">— انتخاب درس —</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="CourseId" class="text-danger small"></span>
+                        <div class="form-text">یک درس را برای این دانشجو انتخاب کنید.</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <div>
+                            هنوز درسی برای انتخاب وجود ندارد.
+                            ابتدا از بخش <a asp-controller="Course" asp-action="Create">ایجاد درس</a> یک درس اضافه کنید.
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
+                <a class="btn btn-light" href="/Enrollment?studentId=@Model.StudentId">
+                    <i class="bi bi-x-circle"></i> بازگشت
+                </a>
+                <button type="submit" class="btn btn-success" @(courses.Any() ? "" : "disabled")>
+                    <i class="bi bi-check2-circle"></i> ثبت‌نام
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        .input-group-text {
+            min-width: 42px;
+            justify-content: center;
+        }
+
+        .form-text {
+            color: var(--ums-muted, #6c757d);
+        }
+    </style>
+}

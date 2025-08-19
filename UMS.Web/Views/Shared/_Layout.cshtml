@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] ?? "UMS") - University Management System</title>
+
+    <!-- فونت فارسی -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    @RenderSection("Styles", required: false)
+
+    <style>
+        :root {
+            --ums-primary: #1e3a8a;
+            --ums-secondary: #0ea5e9;
+            --ums-accent: #f59e0b;
+            --ums-bg: #f7f8fb;
+            --ums-card: #ffffff;
+            --ums-text: #0f172a;
+            --ums-muted: #64748b;
+            --ums-border: #e5e7eb;
+        }
+
+            :root[data-theme="dark"] {
+                --ums-bg: #0b1220;
+                --ums-card: #0f172a;
+                --ums-text: #e5e7eb;
+                --ums-muted: #94a3b8;
+                --ums-border: #1f2937;
+            }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--ums-bg);
+            color: var(--ums-text);
+            font-family: 'Vazirmatn', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+        }
+
+        /* Navbar شیشه‌ای */
+        .ums-navbar {
+            background: linear-gradient(135deg, rgba(30,58,138,.95), rgba(14,165,233,.95));
+            backdrop-filter: saturate(140%) blur(6px);
+        }
+
+            .ums-navbar .navbar-brand,
+            .ums-navbar .nav-link {
+                color: #fff !important;
+            }
+
+                .ums-navbar .nav-link.active,
+                .ums-navbar .nav-link:hover {
+                    color: #fffbeb !important;
+                }
+
+        /* کانتینر اصلی */
+        .ums-main {
+            padding-top: 1.25rem;
+            padding-bottom: 2rem;
+        }
+
+        /* کارت‌های تمیز */
+        .ums-card {
+            background: var(--ums-card);
+            border: 1px solid var(--ums-border);
+            border-radius: 1rem;
+            box-shadow: 0 6px 18px rgba(2, 8, 23, 0.06);
+        }
+
+        /* عنوان صفحه و بردکرامب */
+        .ums-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ums-page-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .breadcrumb {
+            --bs-breadcrumb-divider-color: var(--ums-muted);
+            --bs-breadcrumb-item-active-color: var(--ums-text);
+            color: var(--ums-muted);
+            margin: 0;
+        }
+
+        /* فوتر */
+        footer.ums-footer {
+            border-top: 1px solid var(--ums-border);
+            color: var(--ums-muted);
+            font-size: .9rem;
+            padding: .9rem 0;
+        }
+
+        /* سوییچ تم */
+        .theme-toggle {
+            border: 1px solid rgba(255,255,255,.35);
+            color: #fff;
+        }
+
+            .theme-toggle:hover {
+                border-color: #fff;
+                color: #fff;
+                opacity: .95;
+            }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg ums-navbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-mortarboard-fill fs-4"></i>
+                <span>UMS</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#umsNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav id="umsNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-speedometer2 me-1"></i> داشبورد
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Student" ? "active" : "")"
+                           asp-controller="Student" asp-action="Index">
+                            <i class="bi bi-people me-1"></i> دانشجوها
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Professor" ? "active" : "")"
+                           asp-controller="Professor" asp-action="Index">
+                            <i class="bi bi-person-vcard me-1"></i> اساتید
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Course" ? "active" : "")"
+                           asp-controller="Course" asp-action="Index">
+                            <i class="bi bi-book me-1"></i> دروس
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Enrollment" ? "active" : "")"
+                           asp-controller="Enrollment" asp-action="Index">
+                            <i class="bi bi-journal-check me-1"></i> ثبت‌نام
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm theme-toggle" id="themeToggle" type="button" title="تغییر حالت">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container ums-main">
+        @* هدر صفحه اختیاری: اگر Title ست شده باشد نشان می‌دهیم *@
+        @if (ViewData["Title"] is string pageTitle && !string.IsNullOrWhiteSpace(pageTitle))
+        {
+            <div class="ums-page-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="ums-page-title">@pageTitle</span>
+                </div>
+                @RenderSection("PageActions", required: false)
+            </div>
+        }
+
+        <div class="ums-card p-3 p-md-4">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="ums-footer">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span>&copy; 2025 — University Management System</span>
+            <small>نسخه‌ی نمایشی • ساخته‌شده با ASP.NET Core</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // دارک/لایت مود (با حفظ حالت)
+        (function () {
+            const root = document.documentElement;
+            const saved = localStorage.getItem('ums-theme');
+            if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+
+            const btn = document.getElementById('themeToggle');
+            if (!btn) return;
+
+            const refreshIcon = () => {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                btn.innerHTML = isDark ? '<i class="bi bi-brightness-high"></i>' : '<i class="bi bi-moon-stars"></i>';
+            };
+            refreshIcon();
+
+            btn.addEventListener('click', function () {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    root.removeAttribute('data-theme');
+                    localStorage.setItem('ums-theme', 'light');
+                } else {
+                    root.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('ums-theme', 'dark');
+                }
+                refreshIcon();
+            });
+        })();
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,94 @@
+﻿@model UMS.Web.ViewModels.CourseFormViewModel
+
+@{
+    ViewData["Title"] = "افزودن درس";
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <form asp-action="Create" method="post" class="card border-0 shadow-sm">
+            @Html.AntiForgeryToken()
+
+            <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+                <i class="bi bi-book-half fs-5"></i>
+                <h5 class="mb-0">افزودن درس جدید</h5>
+            </div>
+
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger py-2"
+                     role="alert"
+                     style="display:@(ViewData.ModelState?.ErrorCount > 0 ? "block" : "none")"></div>
+
+                <div class="row g-3">
+                    <!-- عنوان درس -->
+                    <div class="col-12">
+                        <label asp-for="Title" class="form-label">عنوان درس</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-journal-text"></i></span>
+                            <input asp-for="Title" class="form-control" placeholder="مثلاً: برنامه‌سازی پیشرفته" />
+                        </div>
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <!-- تعداد واحد -->
+                    <div class="col-md-6">
+                        <label asp-for="Units" class="form-label">تعداد واحد</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-123"></i></span>
+                            <input asp-for="Units" type="number" min="1" class="form-control" placeholder="مثلاً: 3" />
+                        </div>
+                        <span asp-validation-for="Units" class="text-danger small"></span>
+                    </div>
+
+                    <!-- استاد -->
+                    <div class="col-md-6">
+                        <label asp-for="ProfessorId" class="form-label">استاد</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                            <select asp-for="ProfessorId" class="form-select" asp-items="Model.ProfessorOptions">
+                                <option value="">— انتخاب استاد —</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ProfessorId" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-light">
+                    <i class="bi bi-x-circle"></i> بازگشت
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check2-circle"></i> ثبت
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        .input-group-text {
+            min-width: 42px;
+            justify-content: center;
+        }
+
+        .text-danger.small {
+            font-size: .85rem;
+        }
+    </style>
+}

@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">داشبورد مدیریت دانشگاه</h1>
+    <p class="lead text-muted">به سیستم مدیریت دانشجویان، اساتید، دروس و ثبت‌نام خوش آمدید</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+        <a href="/Student" class="text-decoration-none text-dark">
+            <div class="card ums-card dashboard-card h-100 text-center">
+                <img src="~/images/student.png" class="card-img-top p-3" alt="دانشجویان">
+                <div class="card-body">
+                    <i class="bi bi-people-fill fs-2 text-primary"></i>
+                    <h5 class="card-title mt-2">مدیریت دانشجوها</h5>
+                    <p class="text-muted small">لیست، افزودن و ویرایش دانشجویان</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <a href="/Professor" class="text-decoration-none text-dark">
+            <div class="card ums-card dashboard-card h-100 text-center">
+                <img src="~/images/professor.png" class="card-img-top p-3" alt="اساتید">
+                <div class="card-body">
+                    <i class="bi bi-person-badge-fill fs-2 text-success"></i>
+                    <h5 class="card-title mt-2">مدیریت اساتید</h5>
+                    <p class="text-muted small">مشاهده و تنظیم اطلاعات اساتید</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <a href="/Course" class="text-decoration-none text-dark">
+            <div class="card ums-card dashboard-card h-100 text-center">
+                <img src="~/images/courses.png" class="card-img-top p-3" alt="دروس">
+                <div class="card-body">
+                    <i class="bi bi-book-fill fs-2 text-warning"></i>
+                    <h5 class="card-title mt-2">مدیریت دروس</h5>
+                    <p class="text-muted small">افزودن، ویرایش و حذف دروس</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <a href="/Enrollment" class="text-decoration-none text-dark">
+            <div class="card ums-card dashboard-card h-100 text-center">
+                <img src="~/images/register.png" class="card-img-top p-3" alt="ثبت‌نام">
+                <div class="card-body">
+                    <i class="bi bi-journal-check fs-2 text-danger"></i>
+                    <h5 class="card-title mt-2">مدیریت ثبت‌نام</h5>
+                    <p class="text-muted small">ثبت‌نام دانشجوها در دروس و ثبت نمره</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .dashboard-card {
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-6px) scale(1.02);
+                box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            }
+
+            .dashboard-card img {
+                max-height: 140px;
+                object-fit: contain;
+            }
+    </style>
+}

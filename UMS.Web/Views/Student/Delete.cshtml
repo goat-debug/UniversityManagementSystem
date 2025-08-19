@@ -1,0 +1,58 @@
+﻿@model UMS.Application.DTOs.StudentDto
+@{
+    ViewData["Title"] = "حذف دانشجو";
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-danger text-white d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                <h5 class="mb-0">حذف دانشجو</h5>
+            </div>
+
+            <div class="card-body">
+                <p class="fs-6">
+                    آیا مطمئن هستید که می‌خواهید دانشجو
+                    <strong>@Model.FirstName @Model.LastName</strong>
+                    با شماره دانشجویی
+                    <strong>@Model.StudentNumber</strong>
+                    را حذف کنید؟
+                </p>
+
+                <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>این عملیات غیرقابل بازگشت است.</span>
+                </div>
+
+                <form asp-action="Delete" method="post" class="d-flex gap-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash-fill me-1"></i>
+                        بله، حذف کن
+                    </button>
+
+                    <a asp-controller="Student" asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-right-circle me-1"></i>
+                        خیر، بازگشت
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        .card {
+            border-radius: 1rem;
+        }
+    </style>
+}

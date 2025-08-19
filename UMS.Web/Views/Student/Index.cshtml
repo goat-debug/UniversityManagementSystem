@@ -1,0 +1,97 @@
+﻿@model List<UMS.Application.DTOs.StudentDto>
+@{
+    ViewData["Title"] = "لیست دانشجوها";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-people-fill"></i>
+                    لیست دانشجوها
+                </h5>
+                <a asp-action="Create" class="btn btn-light btn-sm fw-semibold">
+                    <i class="bi bi-person-plus-fill me-1"></i>
+                    افزودن دانشجوی جدید
+                </a>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>نام کامل</th>
+                                <th>شماره دانشجویی</th>
+                                <th>رشته</th>
+                                <th class="text-center" style="width:160px;">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var s in Model)
+                                {
+                                    <tr>
+                                        <td>@s.FirstName @s.LastName</td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">@s.StudentNumber</span>
+                                        </td>
+                                        <td>@s.Major</td>
+                                        <td class="text-center">
+                                            <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-info text-white">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-warning text-white">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">
+                                        <i class="bi bi-exclamation-circle me-1"></i>
+                                        هیچ دانشجویی ثبت نشده است.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-footer bg-light text-muted small">
+                مجموع دانشجوها: @Model?.Count ?? 0
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        .card-footer {
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+        }
+
+        .badge {
+            font-size: .85rem;
+        }
+    </style>
+}

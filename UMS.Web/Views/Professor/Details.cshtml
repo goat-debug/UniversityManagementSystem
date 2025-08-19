@@ -1,0 +1,63 @@
+﻿@model UMS.Web.ViewModels.ProfessorViewModel
+
+@{
+    ViewData["Title"] = "جزئیات استاد";
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+                <i class="bi bi-person-vcard fs-5"></i>
+                <h5 class="mb-0">جزئیات استاد</h5>
+            </div>
+
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">نام</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.FirstName</dd>
+
+                    <dt class="col-sm-4 text-muted">نام خانوادگی</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.LastName</dd>
+
+                    <dt class="col-sm-4 text-muted">ایمیل</dt>
+                    <dd class="col-sm-8">
+                        <a href="mailto:@Model.Email" class="text-decoration-none">
+                            <i class="bi bi-envelope-at me-1"></i>@Model.Email
+                        </a>
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="card-footer bg-transparent d-flex justify-content-end gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                    <i class="bi bi-pencil-square"></i> ویرایش
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-right-circle"></i> بازگشت
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        dt {
+            font-size: .95rem;
+        }
+
+        dd {
+            font-size: 1rem;
+        }
+    </style>
+}
